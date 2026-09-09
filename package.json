@@ -2,7 +2,7 @@
   "name": "walnut-street-coffee-preview",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i styles/input.css -o styles/site.css --minify"
+    "build": "tailwindcss -i styles/input.css -o styles/site.css --minify && node scripts/build.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

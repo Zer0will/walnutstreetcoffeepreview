@@ -1,6 +1,6 @@
 # Walnut Street Coffee preview
 
-Install with `npm ci`, then run `npm run build` to compile the local stylesheet. Serve this directory as a static website; `styles/site.css` is committed for hosts without a build step.
+Install with `npm ci`, then run `npm run build` to compile the local stylesheet. The build packages the page, styles and images into `dist/`, which is the explicit Vercel output directory. `styles/site.css` is also committed so the repository root still works on static hosts without a build step.
 
 The gift-card section opens the existing cafe phone number. Updates link to its existing Instagram profile. There is no checkout, payment collection, newsletter service, or simulated success state.
 
