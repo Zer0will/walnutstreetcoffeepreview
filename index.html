@@ -7,37 +7,16 @@
   <title>Walnut Street Coffee — Edmonds, WA</title>
   <meta name="description"
     content="Specialty coffee, house-baked pastries, and a warm neighborhood vibe in Edmonds, WA. Visit us at 410 Walnut St." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles/site.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            orange: '#F97316',
-            'orange-dark': '#EA580C',
-            espresso: '#111008',
-            'espresso-card': '#1E1610',
-            cream: '#FDFAF5',
-            'cream-dark': '#F5EDD8',
-            brown: '#78350F',
-            'brown-light': '#92400E',
-            gold: '#FBBF24',
-            muted: '#6B4423',
-          },
-          fontFamily: {
-            display: ['"Amatic SC"', 'cursive'],
-            body: ['Cabin', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
+
   <style>
+    :focus-visible { outline: 3px solid #FBBF24; outline-offset: 4px; }
+    input, select, textarea { font-size: 16px; }
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -148,6 +127,7 @@
 </head>
 
 <body class="bg-cream text-espresso">
+  <h1 class="sr-only">Walnut Street Coffee in Edmonds</h1>
 
   <!-- ===================== NAVBAR ===================== -->
   <header id="site-header"
@@ -230,10 +210,10 @@
         <!-- Mobile text block -->
         <div class="sm:hidden">
           <p class="text-orange text-xs font-semibold tracking-widest uppercase mb-3">Edmonds, WA · Est. 2006</p>
-          <h1 class="font-display text-cream leading-none mb-4"
+          <p class="font-display text-cream leading-none mb-4"
             style="font-size: clamp(3rem, 14vw, 5rem); font-weight: 700; line-height: 0.95;">
             Your neighborhood<br />cup of home.
-          </h1>
+          </p>
           <p class="text-cream/70 text-sm leading-relaxed mb-6 font-body">
             Specialty coffee, house-baked pastries, and a corner of Edmonds that feels like a well-deserved morning.
           </p>
@@ -267,10 +247,10 @@
         <!-- Desktop text block (unchanged) -->
         <div class="hidden sm:block">
           <p class="text-orange text-sm font-semibold tracking-widest uppercase mb-4">Edmonds, WA · Est. 2006</p>
-          <h1 class="font-display text-cream leading-none mb-6"
+          <p class="font-display text-cream leading-none mb-6"
             style="font-size: clamp(3.5rem, 12vw, 6rem); font-weight: 700; line-height: 0.95;">
             Your neighborhood<br />cup of home.
-          </h1>
+          </p>
           <p class="text-cream/75 text-base sm:text-lg leading-relaxed mb-8 max-w-md font-body">
             Specialty coffee made with care, house-baked pastries from beloved local artisans, and a corner of Edmonds
             that feels like a well-deserved morning.
@@ -343,22 +323,22 @@
       </div>
 
       <!-- Category filter -->
-      <div class="flex flex-wrap gap-2 mb-10 reveal" role="tablist" aria-label="Menu categories">
+      <div class="flex flex-wrap gap-2 mb-10 reveal" role="group" aria-label="Menu categories">
         <button
           class="cat-btn active px-4 py-2 rounded-full text-sm font-semibold border border-orange cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange"
-          data-cat="all" role="tab" aria-selected="true">All</button>
+          data-cat="all" aria-pressed="true">All</button>
         <button
           class="cat-btn px-4 py-2 rounded-full text-sm font-semibold border border-brown/30 text-brown hover:border-orange hover:text-orange cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange"
-          data-cat="espresso" role="tab" aria-selected="false">Espresso</button>
+          data-cat="espresso" aria-pressed="false">Espresso</button>
         <button
           class="cat-btn px-4 py-2 rounded-full text-sm font-semibold border border-brown/30 text-brown hover:border-orange hover:text-orange cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange"
-          data-cat="drip" role="tab" aria-selected="false">Drip & Pour-Over</button>
+          data-cat="drip" aria-pressed="false">Drip & Pour-Over</button>
         <button
           class="cat-btn px-4 py-2 rounded-full text-sm font-semibold border border-brown/30 text-brown hover:border-orange hover:text-orange cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange"
-          data-cat="cold" role="tab" aria-selected="false">Cold</button>
+          data-cat="cold" aria-pressed="false">Cold</button>
         <button
           class="cat-btn px-4 py-2 rounded-full text-sm font-semibold border border-brown/30 text-brown hover:border-orange hover:text-orange cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange"
-          data-cat="other" role="tab" aria-selected="false">Tea & Other</button>
+          data-cat="other" aria-pressed="false">Tea & Other</button>
       </div>
 
       <!-- Menu grid -->
@@ -814,63 +794,12 @@
           <p class="text-orange text-sm font-semibold tracking-widest uppercase mb-3">Give the Gift of Coffee</p>
           <h2 class="font-display text-cream font-bold leading-none mb-6" style="font-size: clamp(2.8rem, 8vw, 5rem);">
             Gift cards,<br />for the coffee lover.</h2>
-          <p class="text-cream/70 text-base leading-relaxed mb-8">
-            Know someone who deserves a perfect morning? Walnut Street gift cards never expire and are redeemable for
-            any drink, pastry, or bag of our house coffee beans.
-          </p>
-          <div class="flex flex-wrap gap-3 mb-8">
-            <span
-              class="bg-espresso-card border border-white/10 text-cream/80 text-sm px-4 py-2 rounded-full font-medium">$10</span>
-            <span
-              class="bg-espresso-card border border-white/10 text-cream/80 text-sm px-4 py-2 rounded-full font-medium">$25</span>
-            <span class="bg-orange text-cream text-sm px-4 py-2 rounded-full font-semibold">$50 — Most popular</span>
-            <span
-              class="bg-espresso-card border border-white/10 text-cream/80 text-sm px-4 py-2 rounded-full font-medium">$100</span>
-            <span
-              class="bg-espresso-card border border-white/10 text-cream/80 text-sm px-4 py-2 rounded-full font-medium">Custom
-              amount</span>
-          </div>
+          <p class="text-cream/80 text-base leading-relaxed mb-8">A little something for their next coffee break. Ask the cafe about current gift-card options, amounts, and redemption terms.</p>
         </div>
-
-        <!-- Gift card form -->
-        <div class="bg-espresso-card border border-white/10 rounded-3xl p-8 reveal">
-          <h3 class="font-display text-cream font-bold text-3xl mb-6">Purchase a gift card</h3>
-          <form class="space-y-4" onsubmit="handleGiftCard(event)" novalidate>
-            <div>
-              <label for="gc-name" class="block text-sm font-semibold text-cream/80 mb-1.5">Recipient's name</label>
-              <input id="gc-name" name="gc-name" type="text" autocomplete="off" placeholder="Their name" required
-                class="w-full bg-white/5 border border-white/15 text-cream placeholder-white/25 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition-colors duration-200" />
-            </div>
-            <div>
-              <label for="gc-email" class="block text-sm font-semibold text-cream/80 mb-1.5">Your email</label>
-              <input id="gc-email" name="gc-email" type="email" autocomplete="email" placeholder="you@example.com"
-                required
-                class="w-full bg-white/5 border border-white/15 text-cream placeholder-white/25 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition-colors duration-200" />
-            </div>
-            <div>
-              <label for="gc-amount" class="block text-sm font-semibold text-cream/80 mb-1.5">Amount</label>
-              <select id="gc-amount" name="gc-amount" required
-                class="w-full bg-white/5 border border-white/15 text-cream rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition-colors duration-200 cursor-pointer">
-                <option value="" class="bg-espresso">Select an amount</option>
-                <option value="10" class="bg-espresso">$10</option>
-                <option value="25" class="bg-espresso">$25</option>
-                <option value="50" class="bg-espresso">$50 — Most popular</option>
-                <option value="100" class="bg-espresso">$100</option>
-              </select>
-            </div>
-            <div>
-              <label for="gc-message" class="block text-sm font-semibold text-cream/80 mb-1.5">Personal message <span
-                  class="text-cream/40 font-normal">(optional)</span></label>
-              <textarea id="gc-message" name="gc-message" rows="3" placeholder="A little note to go with it..."
-                class="w-full bg-white/5 border border-white/15 text-cream placeholder-white/25 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition-colors duration-200 resize-none"></textarea>
-            </div>
-            <button type="submit" id="gc-btn"
-              class="w-full bg-orange text-cream font-bold py-3.5 rounded-xl hover:bg-orange-dark transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange focus:ring-offset-2 focus:ring-offset-espresso-card disabled:opacity-50 disabled:cursor-not-allowed text-sm">
-              Purchase Gift Card
-            </button>
-          </form>
-          <p class="text-white/30 text-xs mt-4 text-center">Gift cards delivered by email. Never expire. Questions? Call
-            us at (425) 774-3902.</p>
+        <div class="bg-espresso-card border border-white/10 rounded-3xl p-6 sm:p-8 reveal">
+          <h3 class="font-display text-cream font-bold text-3xl mb-4">Ask about gift cards</h3>
+          <p class="text-cream/80 leading-relaxed mb-6">Online purchases are not available in this website preview. Contact the cafe to arrange a gift card.</p>
+          <a href="tel:+14257743902" class="inline-flex items-center justify-center bg-orange text-espresso font-bold px-6 py-3.5 rounded-xl hover:bg-gold">Call (425) 774-3902</a>
         </div>
       </div>
     </div>
@@ -926,7 +855,7 @@
             410 Walnut Street<br />
             Edmonds, WA 98020
           </address>
-          <a href="https://maps.google.com/?q=180+Walnut+Street+Edmonds+WA+98020" target="_blank"
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Walnut+Street+Coffee+Edmonds+WA" target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 text-orange text-sm font-semibold hover:text-orange-dark transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange rounded cursor-pointer">
             Open in Maps
@@ -977,7 +906,7 @@
         <!-- Map embed -->
         <div class="reveal lg:col-span-3 rounded-3xl overflow-hidden border border-cream-dark" style="height:280px;">
           <iframe title="Walnut Street Coffee location map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2682.0!2d-122.3788!3d47.8107!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s410+Walnut+St%2C+Edmonds%2C+WA+98020!5e0!3m2!1sen!2sus!4v1"
+            src="https://maps.google.com/maps?q=Walnut+Street+Coffee+Edmonds+WA&amp;output=embed"
             width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
@@ -986,22 +915,12 @@
     </div>
   </section>
 
-  <!-- ===================== NEWSLETTER ===================== -->
-  <section class="py-16 px-4 sm:px-6 bg-orange" aria-label="Newsletter signup">
+  <!-- ===================== CAFE UPDATES ===================== -->
+  <section class="py-16 px-4 sm:px-6 bg-orange" aria-label="Cafe updates">
     <div class="max-w-2xl mx-auto text-center reveal">
-      <h2 class="font-display text-cream font-bold leading-none mb-3" style="font-size: clamp(2.2rem, 7vw, 3.5rem);">
-        Stay in the loop.</h2>
-      <p class="text-cream/80 text-base mb-8">New drinks, events, and the occasional surprise — straight to your inbox.
-        No spam, promise.</p>
-      <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleNewsletter(event)" novalidate>
-        <label for="nl-email" class="sr-only">Email address</label>
-        <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="your@email.com" required
-          class="flex-1 bg-cream text-espresso placeholder-espresso/40 rounded-xl px-4 py-3.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-espresso" />
-        <button type="submit" id="nl-btn"
-          class="bg-espresso text-cream px-6 py-3.5 rounded-xl text-sm font-bold hover:bg-brown transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-espresso focus:ring-offset-2 focus:ring-offset-orange whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
-          Subscribe
-        </button>
-      </form>
+      <h2 class="font-display text-espresso font-bold leading-none mb-3" style="font-size: clamp(2.2rem, 7vw, 3.5rem);">Stay in the loop.</h2>
+      <p class="text-espresso text-base mb-8">Find the cafe's latest drinks, photos, and updates on Instagram.</p>
+      <a href="https://instagram.com/walnutstreetcoffee" target="_blank" rel="noopener noreferrer" class="inline-flex bg-espresso text-cream px-6 py-3.5 rounded-xl font-bold hover:bg-brown">Follow Walnut Street Coffee ↗</a>
     </div>
   </section>
 
@@ -1068,10 +987,10 @@
         const cat = btn.dataset.cat;
         catBtns.forEach(b => {
           b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
+          b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('aria-pressed', 'true');
         drinkCards.forEach(card => {
           const show = cat === 'all' || card.dataset.cat === cat;
           card.style.display = show ? '' : 'none';
@@ -1110,11 +1029,14 @@
         const closesAt = isWeekend ? '6:00 PM' : '6:00 PM';
         statusEl.innerHTML = `<span class="w-2 h-2 bg-green-500 rounded-full inline-block" aria-hidden="true"></span><span class="text-green-700 text-xs font-semibold">Open now · Closes at ${closesAt}</span>`;
       } else {
-        const opensAt = (day === 5 || day === 6) ? '7:00 AM tomorrow' : day === 0 ? '7:00 AM today' : `${opens}:00 AM`;
+        const nextDay = (day + 1) % 7;
+        const nextOpens = nextDay === 0 || nextDay === 6 ? 7 : 6;
+        const opensAt = time < opens ? `${opens}:00 AM today` : `${nextOpens}:00 AM tomorrow`;
         statusEl.innerHTML = `<span class="w-2 h-2 bg-red-400 rounded-full inline-block" aria-hidden="true"></span><span class="text-red-600 text-xs font-semibold">Closed · Opens ${opensAt}</span>`;
       }
     }
     updateOpenStatus();
+    setInterval(updateOpenStatus, 60000);
 
     // Navbar scroll behavior: solid at top, gradient when scrolled
     const siteHeader = document.getElementById('site-header');
@@ -1137,30 +1059,6 @@
     window.addEventListener('resize', updateNavbar, { passive: true });
     window.addEventListener('scroll', updateNavbar, { passive: true });
 
-    // Gift card form
-    function handleGiftCard(e) {
-      e.preventDefault();
-      const btn = document.getElementById('gc-btn');
-      btn.disabled = true;
-      btn.textContent = 'Processing...';
-      setTimeout(() => {
-        btn.textContent = 'Gift card sent!';
-        e.target.reset();
-        setTimeout(() => {
-          btn.disabled = false;
-          btn.textContent = 'Purchase Gift Card';
-        }, 3000);
-      }, 1200);
-    }
-
-    // Newsletter form
-    function handleNewsletter(e) {
-      e.preventDefault();
-      const btn = document.getElementById('nl-btn');
-      btn.disabled = true;
-      btn.textContent = "You're in!";
-      e.target.reset();
-    }
   </script>
 </body>
 
